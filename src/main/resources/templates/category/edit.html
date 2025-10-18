@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<!-- substituindo o head com o título -->
+<head th:replace="~{_layouts/base :: head(~{::title})}">
+    <title th:fragment="title">Editar Categoria</title>
+</head>
+<body>
+<!-- substituindo o conteúdo principal -->
+<main th:replace="~{_layouts/base :: layout(~{::content})}">
+    <div th:fragment="content">
+        <div style="min-height: 600px" class="p-3">
+
+            <!-- endpoint para atualizar categoria -->
+            <form th:action="@{/categories/{id}(id=${category.id})}"
+                  th:object="${category}"
+                  method="post"
+                  class="row g-3">
+
+                <!-- campo oculto com o ID -->
+                <input type="hidden" th:field="*{id}">
+
+                <!-- campo hidden indicando PUT -->
+                <input type="hidden" th:if="*{id} != null" name="_method" value="put">
+
+                <!-- campo de nome -->
+                <div class="col-md-6">
+                    <label class="form-label">Nome da Categoria</label>
+                    <input type="text" class="form-control" th:field="*{name}" required>
+                </div>
+
+                <!-- botões -->
+                <div class="col-12">
+                    <button class="btn btn-primary" type="submit">Atualizar</button>
+                    <a th:href="@{/categories}" class="btn btn-secondary">Cancelar</a>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</main>
+</body>
+</html>
